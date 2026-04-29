@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor | MyToolkit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">MyToolkit</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link active" href="compressor.html">Compressor</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="card p-4 mx-auto" style="max-width: 500px;">
+            <h2 class="mb-4 text-center">Image Compressor</h2>
+            <div class="mb-3">
+                <label class="form-label">Upload Image</label>
+                <input type="file" id="upload" class="form-control" accept="image/*">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Target Size (KB)</label>
+                <input type="number" id="kbInput" class="form-control" value="100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">File Name (without extension)</label>
+                <input type="text" id="nameInput" class="form-control" value="compressed-image">
+            </div>
+            <button id="compressBtn" class="btn btn-primary w-100 mb-3">Compress & Preview</button>
+            <div class="text-center">
+                <img id="preview" class="img-fluid rounded shadow-sm mb-3" style="display:none;">
+                <button id="downloadBtn" class="btn btn-success w-100" style="display: none;">Download Image</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const upload = document.getElementById('upload');
+        const kbInput = document.getElementById('kbInput');
+        const nameInput = document.getElementById('nameInput');
+        const compressBtn = document.getElementById('compressBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const preview = document.getElementById('preview');
+        let finalDataUrl = null;
+
+        compressBtn.onclick = () => {
+            const file = upload.files[0];
+            if (!file) return alert("Please select an image!");
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    let quality = 0.9;
+                    let targetSize = kbInput.value * 1024;
+                    do {
+                        finalDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        quality -= 0.1;
+                    } while (finalDataUrl.length > targetSize && quality > 0.1);
+                    preview.src = finalDataUrl;
+                    preview.style.display = 'block';
+                    downloadBtn.style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            const fileName = nameInput.value.trim() || 'image';
+            link.download = fileName + '.jpg';
+            link.href = finalDataUrl;
+            link.click();
+        };
+    </script>
+</body>
+</html>
