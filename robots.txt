@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://resizertoolkit.vercel.app/sitemap.xml

@@ -3,42 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Compressor | MyToolkit</title>
+
+    <!-- Primary SEO -->
+    <title>Compress Image to KB Online Free - JPG & PNG Image Compressor</title>
+    <meta name="description" content="Compress JPG or PNG images to an exact KB size for free, right in your browser. No upload, no signup, no watermark. Perfect for exam forms and application uploads.">
+    <meta name="keywords" content="compress image to kb, image compressor online, reduce image size in kb, jpg compressor, png compressor, resize image to 100kb">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Nilesh">
+    <link rel="canonical" href="https://image-resizer-nil.vercel.app/image-compressor.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Resizer Toolkit">
+    <meta property="og:title" content="Compress Image to KB Online Free - Image Compressor">
+    <meta property="og:description" content="Free browser-based tool to compress JPG or PNG images to a target KB size. No upload, no signup, no watermark.">
+    <meta property="og:url" content="https://image-resizer-nil.vercel.app/image-compressor.html">
+    <meta property="og:image" content="https://image-resizer-nil.vercel.app/og-image.png">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compress Image to KB Online Free - Image Compressor">
+    <meta name="twitter:description" content="Free browser-based tool to compress JPG or PNG images to a target KB size.">
+    <meta name="twitter:image" content="https://image-resizer-nil.vercel.app/og-image.png">
+
+    <meta name="theme-color" content="#0d6efd">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- Structured Data: SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Image Compressor",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "url": "https://image-resizer-nil.vercel.app/image-compressor.html",
+      "description": "Free browser-based tool to compress JPG or PNG images to a target KB size without uploading files to a server.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://image-resizer-nil.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Image Compressor", "item": "https://image-resizer-nil.vercel.app/image-compressor.html" }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: HowTo -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to compress an image to a target KB size",
+      "step": [
+        { "@type": "HowToStep", "name": "Upload", "text": "Click Upload Image and choose a JPG or PNG file from your device." },
+        { "@type": "HowToStep", "name": "Set target size", "text": "Enter your desired maximum file size in kilobytes." },
+        { "@type": "HowToStep", "name": "Compress", "text": "Click Compress & Preview to generate the compressed image." },
+        { "@type": "HowToStep", "name": "Download", "text": "Click Download Image to save the compressed file to your device." }
+      ]
+    }
+    </script>
 </head>
+
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-5">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-5" aria-label="Main navigation">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">MyToolkit</a>
+            <a class="navbar-brand fw-bold" href="/">Resizer Toolkit</a>
             <div class="navbar-nav">
-                <a class="nav-link" href="index.html">Home</a>
-                <a class="nav-link active" href="compressor.html">Compressor</a>
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link active" href="image-compressor.html" aria-current="page">Image Compressor</a>
             </div>
         </div>
     </nav>
-    <div class="container">
+
+    <main class="container">
+        <h1 class="text-center mb-2">Compress Image to a Target KB Size</h1>
+        <p class="text-center text-muted mb-4">Free, private, browser-based JPG/PNG compressor — no uploads, no watermark.</p>
+
         <div class="card p-4 mx-auto" style="max-width: 500px;">
-            <h2 class="mb-4 text-center">Image Compressor</h2>
             <div class="mb-3">
-                <label class="form-label">Upload Image</label>
-                <input type="file" id="upload" class="form-control" accept="image/*">
+                <label for="upload" class="form-label">Upload Image</label>
+                <input type="file" id="upload" class="form-control" accept="image/*" aria-describedby="uploadHelp">
+                <div id="uploadHelp" class="form-text">Accepts JPG or PNG files.</div>
             </div>
             <div class="mb-3">
-                <label class="form-label">Target Size (KB)</label>
-                <input type="number" id="kbInput" class="form-control" value="100">
+                <label for="kbInput" class="form-label">Target Size (KB)</label>
+                <input type="number" id="kbInput" class="form-control" value="100" min="1">
             </div>
             <div class="mb-3">
-                <label class="form-label">File Name (without extension)</label>
+                <label for="nameInput" class="form-label">File Name (without extension)</label>
                 <input type="text" id="nameInput" class="form-control" value="compressed-image">
             </div>
             <button id="compressBtn" class="btn btn-primary w-100 mb-3">Compress & Preview</button>
             <div class="text-center">
-                <img id="preview" class="img-fluid rounded shadow-sm mb-3" style="display:none;">
+                <img id="preview" class="img-fluid rounded shadow-sm mb-3" style="display:none;" alt="Compressed image preview">
                 <button id="downloadBtn" class="btn btn-success w-100" style="display: none;">Download Image</button>
             </div>
         </div>
-    </div>
+
+        <section class="mt-5 mx-auto" style="max-width: 700px;" aria-labelledby="how-it-works">
+            <h2 id="how-it-works">How This Image Compressor Works</h2>
+            <p>This tool uses your browser's built-in Canvas API to re-encode your image as a JPEG and gradually reduce its quality until the file fits your target size in kilobytes. Because everything runs on-device with JavaScript, your photo is never uploaded to a server — it stays private and the compression is instant.</p>
+            <ol>
+                <li>Upload a JPG or PNG image.</li>
+                <li>Enter the maximum file size you need, in KB (for example, 100 KB for a government form).</li>
+                <li>Click <strong>Compress & Preview</strong> to see the result.</li>
+                <li>Click <strong>Download Image</strong> to save the compressed JPG.</li>
+            </ol>
+        </section>
+
+        <section class="mt-5 mx-auto" style="max-width: 700px;" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+            <details class="mb-2">
+                <summary class="fw-semibold">Why compress an image to a specific KB size?</summary>
+                <p class="mt-2">Many exam boards, government portals, and job application forms enforce strict maximum upload sizes (often 20–200 KB). This tool lets you hit that limit precisely instead of guessing.</p>
+            </details>
+
+            <details class="mb-2">
+                <summary class="fw-semibold">Does compressing reduce image quality?</summary>
+                <p class="mt-2">Some quality loss is expected with JPEG compression, especially at very small target sizes. The tool reduces quality only as much as needed to reach your target.</p>
+            </details>
+
+            <details class="mb-2">
+                <summary class="fw-semibold">Is my image uploaded anywhere?</summary>
+                <p class="mt-2">No. All processing happens locally in your browser using JavaScript's Canvas API. Nothing is sent to a server.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer class="text-center py-4 mt-5 text-muted border-top">
+        <p>&copy; 2026 Resizer Toolkit - Built with care by Nilesh</p>
+    </footer>
+
     <script>
         const upload = document.getElementById('upload');
         const kbInput = document.getElementById('kbInput');

@@ -1,30 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en"
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resize Toolkit | Home</title>
+
+    <!-- Primary SEO -->
+    <title>Free Online Image Compressor & PDF to Image Converter | Resizer Toolkit</title>
+    <meta name="description" content="Free online tools to compress images to an exact KB size and convert PDF pages to images. No signup, no watermark, works instantly in your browser.">
+    <meta name="keywords" content="image compressor online, compress image to kb, reduce image size, pdf to image converter, free image compressor">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Nilesh">
+    <link rel="canonical" href="https://image-resizer-nil.vercel.app/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Resizer Toolkit">
+    <meta property="og:title" content="Free Online Image Compressor & PDF to Image Converter">
+    <meta property="og:description" content="Compress images to a target KB size and convert PDFs to images for free, right in your browser. No uploads to a server, no watermark.">
+    <meta property="og:url" content="https://image-resizer-nil.vercel.app//">
+    <meta property="og:image" content="https://image-resizer-nil.vercel.app//og-image.png">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Image Compressor & PDF to Image Converter">
+    <meta name="twitter:description" content="Compress images to a target KB size and convert PDFs to images for free, right in your browser.">
+    <meta name="twitter:image" content="https://image-resizer-nil.vercel.app/">
+
+    <meta name="theme-color" content="#0d6efd">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Resizer Toolkit",
+      "url": "https://image-resizer-nil.vercel.app/",
+      "description": "Free online image compressor and PDF to image converter tools."
+    }
+    </script>
+
+    <!-- Structured Data: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Resizer Toolkit",
+      "url": "https://image-resizer-nil.vercel.app/"
+    }
+    </script>
+
+    <!-- Structured Data: List of tools offered on this page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "SoftwareApplication",
+          "position": 1,
+          "name": "Image Compressor",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Any (Web Browser)",
+          "url": "https://image-resizer-nil.vercel.app/image-compressor.html",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "position": 2,
+          "name": "PDF to Image Converter",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Any (Web Browser)",
+          "url": "https://pdf-to-img-nil.vercel.app/",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm" aria-label="Main navigation">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Resizer Toolkit</a>
+            <a class="navbar-brand fw-bold" href="/">Resizer Toolkit</a>
             <div class="navbar-nav">
-                <a class="nav-link active" href="index.html">Home</a>
-                <a class="nav-link" href="image-compressor.html"> Image Compressor</a>
+                <a class="nav-link active" href="/" aria-current="page">Home</a>
+                <a class="nav-link" href="image-compressor.html">Image Compressor</a>
                 <a href="https://pdf-to-img-nil.vercel.app/"
                     class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-sm transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                     <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                        stroke-width="2" stroke="currentColor">
+                        stroke-width="2" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                     </svg>
-                    Pdf to Image
+                    PDF to Image
                 </a>
             </div>
         </div>
@@ -32,36 +106,100 @@
 
     <header class="bg-light py-5 text-center border-bottom">
         <div class="container">
-            <h1 class="display-4 fw-bold text-primary"> Resizer Toolkit</h1>
-            <p class="lead text-muted">Free, fast, and simple online tools for your daily tasks.</p>
+            <h1 class="display-4 fw-bold text-primary">Free Online Image & PDF Resizing Tools</h1>
+            <p class="lead text-muted">Compress images to an exact file size and convert PDF pages to images — free, fast, and 100% in your browser.</p>
         </div>
     </header>
 
-    <div class="container py-5">
-        <h3 class="mb-4 text-center">Available Tools</h3>
-        <div class="row g-4">
+    <main class="container py-5">
+        <section aria-labelledby="tools-heading">
+            <h2 id="tools-heading" class="mb-4 text-center">Available Tools</h2>
+            <div class="row g-4">
 
-            <div class="col-md-4">
-                <div class="card h-100 p-4 text-center shadow-sm">
-                    <h5 class="card-title">Image Compressor</h5>
-                    <p class="card-text">Resize and compress images to your preferred KB size.</p>
-                    <a href="image-compressor.html" class="btn btn-outline-primary mt-auto">Open Tool</a>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center shadow-sm">
+                        <h3 class="card-title h5">Image Compressor</h3>
+                        <p class="card-text">Resize and compress JPG or PNG images to your preferred KB size without losing usable quality.</p>
+                        <a href="image-compressor.html" class="btn btn-outline-primary mt-auto">Open Tool</a>
+                    </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card h-100 p-4 text-center shadow-sm">
-                    <h5 class="card-title">PDF Resizer</h5>
-                    <p class="card-text">Coming Soon: Easily manage and compress your PDF files.</p>
-                    <button class="btn btn-outline-secondary mt-auto" disabled>Coming Soon</button>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center shadow-sm">
+                        <h3 class="card-title h5">PDF to Image Converter</h3>
+                        <p class="card-text">Convert PDF pages into PNG images instantly in your browser, no upload required.</p>
+                        <a href="https://pdf-to-img-nil.vercel.app/" class="btn btn-outline-primary mt-auto">Open Tool</a>
+                    </div>
                 </div>
-            </div>
 
-        </div>
-    </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 text-center shadow-sm">
+                        <h3 class="card-title h5">PDF Resizer</h3>
+                        <p class="card-text">Coming soon: easily manage and compress your PDF files to a target size.</p>
+                        <button class="btn btn-outline-secondary mt-auto" disabled>Coming Soon</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mt-5" aria-labelledby="about-heading">
+            <h2 id="about-heading">Why Use Resizer Toolkit?</h2>
+            <p>Most online image compressors upload your file to a server, which is slow and raises privacy concerns. Resizer Toolkit runs entirely in your browser using JavaScript's Canvas API, so your images never leave your device. Set a target size in kilobytes, and the compressor automatically adjusts JPEG quality until your file fits — useful for exam form uploads, government portals, and application forms that enforce strict file size limits.</p>
+        </section>
+
+        <section class="mt-5" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+            <details class="mb-2">
+                <summary class="fw-semibold">Is Resizer Toolkit really free?</summary>
+                <p class="mt-2">Yes. All tools are free to use with no signup, no watermark, and no daily limit.</p>
+            </details>
+
+            <details class="mb-2">
+                <summary class="fw-semibold">Do you store or upload my images?</summary>
+                <p class="mt-2">No. Compression happens locally in your browser. Your files are never sent to a server.</p>
+            </details>
+
+            <details class="mb-2">
+                <summary class="fw-semibold">What image formats are supported?</summary>
+                <p class="mt-2">The Image Compressor accepts JPG and PNG uploads and outputs a compressed JPG file.</p>
+            </details>
+        </section>
+
+        <!-- FAQ structured data mirrors the visible FAQ content above -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Resizer Toolkit really free?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. All tools are free to use with no signup, no watermark, and no daily limit." }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you store or upload my images?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Compression happens locally in your browser. Your files are never sent to a server." }
+            },
+            {
+              "@type": "Question",
+              "name": "What image formats are supported?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The Image Compressor accepts JPG and PNG uploads and outputs a compressed JPG file." }
+            }
+          ]
+        }
+        </script>
+    </main>
 
     <footer class="text-center py-4 text-muted border-top">
-        <p>&copy; 2026 Nilesh's Toolkit - Built with care</p>
+        <p>&copy; 2026 Resizer Toolkit - Built with care by Nilesh</p>
+    </footer>
+
+</body>
+</html>
+s Toolkit - Built with care</p>
     </footer>
 
 </body>
